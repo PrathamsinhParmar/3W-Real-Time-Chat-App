@@ -1,8 +1,9 @@
 .msg-input-wrap {
   position: relative;
-  background: var(--bg-card);
-  border-top: 1px solid var(--border-color);
-  padding: 10px 12px;
+  background: transparent;
+  border-top: none;
+  padding: 6px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  flex-shrink: 0;
 }
 
 .emoji-popover {
@@ -43,11 +44,13 @@
   flex: 1;
   display: flex;
   align-items: center;
-  background: var(--bg-input);
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-full);
-  padding: 0 12px;
-  height: 42px;
+  padding: 0 14px;
+  height: 44px;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
 }
 
 .msg-input-field-wrap:focus-within {
@@ -78,8 +81,8 @@
 }
 
 .msg-send-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background: var(--color-primary);
@@ -89,7 +92,8 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .msg-send-btn:hover:not(:disabled) {
