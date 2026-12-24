@@ -50,7 +50,7 @@ export default function ChatRoom({ type = 'room' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState('');
-  const bottomRef = useRef(null);
+  const messagesContainerRef = useRef(null);
 
   const isRoom = type === 'room';
   const room = isRoom ? rooms.find((r) => r.id === id) : null;
@@ -105,7 +105,10 @@ export default function ChatRoom({ type = 'room' }) {
   const typingUsername = targetId ? typingByTarget[targetId] : null;
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = messagesContainerRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
   }, [messages.length, typingUsername]);
 
   if (!target) {
@@ -258,7 +261,7 @@ export default function ChatRoom({ type = 'room' }) {
         </div>
       </header>
 
-      <div className="chatroom-messages">
+      <div className="chatroom-messages" ref={messagesContainerRef}>
         {connectionStatus === 'reconnecting' && (
           <div className="date-separator" style={{ color: 'var(--color-orange)' }}>
             Reconnecting...
@@ -314,7 +317,6 @@ export default function ChatRoom({ type = 'room' }) {
         )}
 
         {typingUsername && <TypingIndicator username={typingUsername} />}
-        <div ref={bottomRef} />
       </div>
 
       {!isRoom && (
