@@ -34,4 +34,4 @@ Both `/client` and `/server` are self-contained and ready for their own GitHub r
 
 1. **Database (MongoDB Atlas)**: Create a cluster, database user, and copy your `MONGODB_URI`.
 2. **Backend (Render)**: Deploy `/server` (`npm install` / `npm start`, health check `/api/health`) with `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_ORIGIN`. See `server/README.md`.
-3. **Frontend (Netlify)**: Deploy `/client` (`npm run build`, publish `build`, SPA routing configured in `client/netlify.toml` and `client/public/_redirects`) with `REACT_APP_API_URL` and `REACT_APP_SOCKET_URL`. See `client/README.md`.
+3. **Frontend (Vercel)**: Deploy `/client` (`npm run build`, output `build`, SPA routing configured in `client/vercel.json`) with `REACT_APP_API_URL` and `REACT_APP_SOCKET_URL`. See `client/README.md`.

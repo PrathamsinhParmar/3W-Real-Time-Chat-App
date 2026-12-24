@@ -38,4 +38,4 @@ Node.js, Express, Socket.io, and MongoDB/Mongoose backend for **3W Chat App**.
    - Set environment variables:
      - `MONGODB_URI` = your Atlas URI
      - `JWT_SECRET` = strong random secret
-     - `CLIENT_ORIGIN` = `https://<your-site>.netlify.app` (comma-separated if multiple)
+     - `CLIENT_ORIGIN` = `https://<your-app>.vercel.app` (comma-separated if multiple)

@@ -21,11 +21,11 @@ React.js frontend for **3W Chat App** (`create-react-app`, React Router, `socket
    npm start
    ```
 
-## Deploy to Netlify
+## Deploy to Vercel
 
-1. Push `/client` to its own GitHub repository (or connect this repo with Base directory `client`).
-2. Netlify will automatically detect `netlify.toml` (`npm run build`, publish `build`, and SPA `/* -> /index.html` redirect).
-3. Add environment variables in **Netlify → Site settings → Environment variables**:
+1. Push `/client` to its own GitHub repository (or import the monorepo and set **Root Directory** to `client`).
+2. Vercel will automatically detect Create React App (`npm run build`, output `build`), and `vercel.json` handles SPA routing (`/(.*) -> /index.html`).
+3. Add environment variables in **Vercel → Project Settings → Environment Variables**:
    - `REACT_APP_API_URL=https://<your-render-service>.onrender.com`
    - `REACT_APP_SOCKET_URL=https://<your-render-service>.onrender.com`
-4. Trigger a deploy and add your Netlify URL (`https://<your-site>.netlify.app`) to `CLIENT_ORIGIN` on the backend.
+4. Deploy and add your Vercel URL (`https://<your-app>.vercel.app`) to `CLIENT_ORIGIN` on the backend.
