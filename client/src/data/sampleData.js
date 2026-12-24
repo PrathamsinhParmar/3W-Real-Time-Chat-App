@@ -1,0 +1,258 @@
+export const SAMPLE_USERS = [
+  {
+    id: 'u_maya',
+    name: 'Maya Lin',
+    username: 'mayalin',
+    avatarColor: '#EC4899',
+    online: true,
+    joinedToday: true,
+    bio: 'Product designer & coffee enthusiast',
+  },
+  {
+    id: 'u_devon',
+    name: 'Devon Brooks',
+    username: 'devon_b',
+    avatarColor: '#2563EB',
+    online: true,
+    joinedToday: true,
+    bio: 'Full-stack builder',
+  },
+  {
+    id: 'u_sara',
+    name: 'Sara Patel',
+    username: 'sarap',
+    avatarColor: '#8B5CF6',
+    online: true,
+    joinedToday: true,
+    bio: 'UI/UX & motion systems',
+  },
+  {
+    id: 'u_leo',
+    name: 'Leo Kim',
+    username: 'leokim',
+    avatarColor: '#F97316',
+    online: false,
+    joinedToday: true,
+    bio: 'Backend & distributed systems',
+  },
+  {
+    id: 'u_nina',
+    name: 'Nina Torres',
+    username: 'ninat',
+    avatarColor: '#22C55E',
+    online: true,
+    joinedToday: true,
+    bio: 'Community & DevRel',
+  },
+];
+
+export const SAMPLE_ROOMS = [
+  {
+    id: 'room_general',
+    name: 'General Lounge',
+    description: 'Hang out, say hello, and meet people online today.',
+    memberCount: 128,
+    onlineCount: 18,
+    joined: true,
+    accent: '#2563EB',
+  },
+  {
+    id: 'room_design',
+    name: 'Design & UI',
+    description: 'Share components, color palettes, and layout critiques.',
+    memberCount: 64,
+    onlineCount: 9,
+    joined: true,
+    accent: '#EC4899',
+  },
+  {
+    id: 'room_tech',
+    name: 'Node & React',
+    description: 'Socket.io, MongoDB, Express, and React architecture.',
+    memberCount: 95,
+    onlineCount: 14,
+    joined: false,
+    accent: '#8B5CF6',
+  },
+  {
+    id: 'room_music',
+    name: 'Late Night Beats',
+    description: 'Lo-fi, synthwave, and coding playlists.',
+    memberCount: 41,
+    onlineCount: 5,
+    joined: false,
+    accent: '#F97316',
+  },
+];
+
+export const SAMPLE_CONVERSATIONS = [
+  {
+    id: 'conv_maya',
+    type: 'private',
+    participant: SAMPLE_USERS[0],
+    lastMessage: 'Did you check the updated dark mode palette?',
+    lastTime: '10:18 AM',
+    unreadCount: 2,
+    favourite: true,
+    status: 'accepted',
+    requestDirection: null,
+  },
+  {
+    id: 'conv_devon',
+    type: 'private',
+    participant: SAMPLE_USERS[1],
+    lastMessage: 'Hey! Want to pair on the Socket.io room events?',
+    lastTime: '9:45 AM',
+    unreadCount: 1,
+    favourite: false,
+    status: 'pending',
+    requestDirection: 'incoming', // Receiver sees Accept / Reject
+  },
+  {
+    id: 'conv_leo',
+    type: 'private',
+    participant: SAMPLE_USERS[3],
+    lastMessage: 'Hi Leo, let me know when you are free to sync.',
+    lastTime: 'Yesterday',
+    unreadCount: 0,
+    favourite: false,
+    status: 'pending',
+    requestDirection: 'outgoing', // Sender sees Waiting for @leokim
+  },
+  {
+    id: 'conv_sara',
+    type: 'private',
+    participant: SAMPLE_USERS[2],
+    lastMessage: 'Sent over the icon specs for BottomNav.',
+    lastTime: 'Mon',
+    unreadCount: 0,
+    favourite: true,
+    status: 'accepted',
+    requestDirection: null,
+  },
+];
+
+const now = Date.now();
+const min = 60 * 1000;
+const day = 24 * 60 * min;
+
+export const SAMPLE_MESSAGES = {
+  room_general: [
+    {
+      id: 'm_g1',
+      senderId: 'u_nina',
+      senderName: 'nina',
+      senderUsername: 'ninat',
+      text: 'Morning everyone! Welcome to 3W Chat App.',
+      createdAt: new Date(now - day - 45 * min).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm_g2',
+      senderId: 'me',
+      senderName: 'You',
+      senderUsername: 'you',
+      text: 'Hey! Loving the clean mobile-first layout.',
+      createdAt: new Date(now - day - 20 * min).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm_g3',
+      senderId: 'u_maya',
+      senderName: 'Maya Lin',
+      senderUsername: 'mayalin',
+      text: 'Just joined today—anyone testing the live rooms?',
+      createdAt: new Date(now - 35 * min).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm_g4',
+      senderId: 'u_devon',
+      senderName: 'Devon Brooks',
+      senderUsername: 'devon_b',
+      text: 'Yep! Drop a message here to try it out.',
+      createdAt: new Date(now - 12 * min).toISOString(),
+      status: 'read',
+    },
+  ],
+  room_design: [
+    {
+      id: 'm_d1',
+      senderId: 'u_sara',
+      senderName: 'Sara Patel',
+      senderUsername: 'sarap',
+      text: 'Primary #2563EB on #F8FAFC looks super crisp.',
+      createdAt: new Date(now - 50 * min).toISOString(),
+      status: 'read',
+    },
+  ],
+  conv_maya: [
+    {
+      id: 'm_m1',
+      senderId: 'u_maya',
+      senderName: 'Maya Lin',
+      senderUsername: 'mayalin',
+      text: 'Hey! Are you around for a quick review?',
+      createdAt: new Date(now - day - 15 * min).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm_m2',
+      senderId: 'me',
+      senderName: 'You',
+      senderUsername: 'you',
+      text: 'Yes, send it over!',
+      createdAt: new Date(now - day - 10 * min).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm_m3',
+      senderId: 'u_maya',
+      senderName: 'Maya Lin',
+      senderUsername: 'mayalin',
+      text: 'Did you check the updated dark mode palette?',
+      createdAt: new Date(now - 8 * min).toISOString(),
+      status: 'read',
+    },
+  ],
+  conv_devon: [
+    {
+      id: 'm_dv1',
+      senderId: 'u_devon',
+      senderName: 'Devon Brooks',
+      senderUsername: 'devon_b',
+      text: 'Hey! Want to pair on the Socket.io room events?',
+      createdAt: new Date(now - 28 * min).toISOString(),
+      status: 'delivered',
+    },
+  ],
+  conv_leo: [
+    {
+      id: 'm_l1',
+      senderId: 'me',
+      senderName: 'You',
+      senderUsername: 'you',
+      text: 'Hi Leo, let me know when you are free to sync.',
+      createdAt: new Date(now - day).toISOString(),
+      status: 'sent',
+    },
+  ],
+  conv_sara: [
+    {
+      id: 'm_s1',
+      senderId: 'u_sara',
+      senderName: 'Sara Patel',
+      senderUsername: 'sarap',
+      text: 'Sent over the icon specs for BottomNav.',
+      createdAt: new Date(now - 2 * day).toISOString(),
+      status: 'read',
+    },
+  ],
+};
+
+export const ROOM_ONLINE_MEMBERS = {
+  room_general: [SAMPLE_USERS[0], SAMPLE_USERS[1], SAMPLE_USERS[2], SAMPLE_USERS[4]],
+  room_design: [SAMPLE_USERS[0], SAMPLE_USERS[2]],
+  room_tech: [SAMPLE_USERS[1], SAMPLE_USERS[3]],
+  room_music: [SAMPLE_USERS[4]],
+};
